@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AI Siber Kaçış</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+        body {
+            background-color: #0d1117;
+            color: #58a6ff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            touch-action: none;
+        }
+        #ui {
+            position: absolute;
+            top: 15px;
+            width: 90%;
+            display: flex;
+            justify-content: space-between;
+            font-size: 18px;
+            font-weight: bold;
+            z-index: 10;
+        }
+        #ai-status { color: #ff7b72; font-size: 14px; }
+        canvas {
+            background: radial-gradient(circle, #161b22 0%, #090c10 100%);
+            border: 2px solid #30363d;
+            border-radius: 12px;
+            box-shadow: 0 0 20px rgba(88, 166, 255, 0.2);
+        }
+        #game-over {
+            position: absolute;
+            background: rgba(13, 17, 23, 0.9);
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid #58a6ff;
+            text-align: center;
+            display: none;
+            z-index: 20;
+        }
+        button {
+            margin-top: 15px;
+            padding: 12px 24px;
+            font-size: 16px;
+            background: #238636;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="ui">
+        <div>Skor: <span id="score">0</span></div>
+        <div id="ai-status">AI Seviyesi: Analiz Ediyor...</div>
+    </div>
+
+    <canvas id="gameCanvas"></canvas>
+
+    <div id="game-over">
+        <h2>UVO GAMES SISTEMI ELE GECIRDI!</h2>
+        <p style="margin-top: 10px; color: #c9d1d9;">Yapay Zekâ hareketlerini çözdü!</p>
+        <p style="margin-top: 5px; font-size: 20px;">Skorun: <span id="final-score">0</span></p>
+        <button onclick="resetGame()">Tekrar Dene</button>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        const scoreEl = document.getElementById('score');
+        const aiStatusEl = document.getElementById('ai-status');
+        const gameOverEl = document.getElementById('game-over');
+        const finalScoreEl = document.getElementById('final-score');
+
+        // Ekran boyutuna göre ayarla
+        canvas.width = Math.min(window.innerWidth - 20, 400);
+        canvas.height = Math.min(window.innerHeight - 80, 650);
+
+        let score = 0;
+        let gameActive = true;
+        let obstacles = [];
+        let playerHistory = []; // AI'ın oyuncuyu takip etmesi için
+
+        const player = {
+            x: canvas.width / 2,
+            y: canvas.height - 70,
+            radius: 15,
+            color: '#58a6ff'
+        };
+
+        // Dokunmatik kontrol (Parmağı takip eder)
+        function movePlayer(clientX) {
+            if (!gameActive) return;
+            const rect = canvas.getBoundingClientRect();
+            let targetX = clientX - rect.left;
+            if (targetX < player.radius) targetX = player.radius;
+            if (targetX > canvas.width - player.radius) targetX = canvas.width - player.radius;
+            player.x = targetX;
+        }
+
+        canvas.addEventListener('touchmove', (e) => {
+            e.preventDefault();
+            movePlayer(e.touches[0].clientX);
+        }, { passive: false });
+
+        canvas.addEventListener('mousemove', (e) => {
+            movePlayer(e.clientX);
+        });
+
+        // Yapay Zekâ Destekli Engel Üretici
+        function spawnObstacle() {
+            if (!gameActive) return;
+
+            // AI Oyuncunun en çok durduğu bölgeyi tahmin eder
+            let predictedX = Math.random() * (canvas.width - 30) + 15;
+            if (playerHistory.length > 20 && Math.random() < 0.6) {
+                const avgX = playerHistory.reduce((a, b) => a + b, 0) / playerHistory.length;
+                predictedX = avgX + (Math.random() * 60 - 30);
+                aiStatusEl.innerText = "AI: Konum Tahmin Edildi!";
+            } else {
+                aiStatusEl.innerText = "AI: Veri Topluyor...";
+            }
+
+            const speed = 3 + (score * 0.15); // Skor arttıkça hızlanır
+            obstacles.push({
+                x: Math.max(15, Math.min(canvas.width - 15, predictedX)),
+                y: -20,
+                width: 28,
+                height: 28,
+                speed: speed,
+                color: '#ff7b72'
+            });
+        }
+
+        function update() {
+            if (!gameActive) return;
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Oyuncu geçmişini kaydet (AI öğrenmesi için)
+            playerHistory.push(player.x);
+            if (playerHistory.length > 50) playerHistory.shift();
+
+            // Oyuncuyu çiz
+            ctx.beginPath();
+            ctx.arc(player.x, player.y, player.radius, 0, Math.PI * 2);
+            ctx.fillStyle = player.color;
+            ctx.shadowBlur = 15;
+            ctx.shadowColor = player.color;
+            ctx.fill();
+            ctx.closePath();
+            ctx.shadowBlur = 0;
+
+            // Engelleri güncelle ve çiz
+            for (let i = obstacles.length - 1; i >= 0; i--) {
+                let obs = obstacles[i];
+                obs.y += obs.speed;
+
+                ctx.fillStyle = obs.color;
+                ctx.fillRect(obs.x - obs.width / 2, obs.y - obs.height / 2, obs.width, obs.height);
+
+                // Çarpışma kontrolü
+                const distX = Math.abs(player.x - obs.x);
+                const distY = Math.abs(player.y - obs.y);
+
+                if (distX < (obs.width / 2 + player.radius - 3) && distY < (obs.height / 2 + player.radius - 3)) {
+                    endGame();
+                }
+
+                // Ekrandan çıkan engeller
+                if (obs.y > canvas.height + 20) {
+                    obstacles.splice(i, 1);
+                    score++;
+                    scoreEl.innerText = score;
+                }
+            }
+
+            requestAnimationFrame(update);
+        }
+
+        function endGame() {
+            gameActive = false;
+            finalScoreEl.innerText = score;
+            gameOverEl.style.display = 'block';
+        }
+
+        function resetGame() {
+            score = 0;
+            scoreEl.innerText = score;
+            obstacles = [];
+            playerHistory = [];
+            gameActive = true;
+            gameOverEl.style.display = 'none';
+            update();
+        }
+
+        setInterval(spawnObstacle, 700);
+        update();
+    </script>
+</body>
+</html>

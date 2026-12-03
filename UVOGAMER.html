@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UVOGAMES | Resmi Oyun Stüdyosu</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #12182b 0%, #07090f 100%);
+      color: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    header {
+      padding: 24px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(0, 242, 254, 0.15);
+      background: rgba(7, 9, 15, 0.85);
+      backdrop-filter: blur(10px);
+    }
+
+    .logo {
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      background: linear-gradient(90deg, #00f2fe, #4facfe);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .founder-badge {
+      background: rgba(0, 242, 254, 0.1);
+      border: 1px solid rgba(0, 242, 254, 0.4);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+      color: #00f2fe;
+      font-weight: 600;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 50px auto;
+      padding: 0 20px;
+      text-align: center;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      color: #ff2a6d;
+      font-weight: 700;
+      letter-spacing: 2px;
+      font-size: 13px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: 46px;
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      color: #94a3b8;
+      font-size: 17px;
+      max-width: 620px;
+      margin: 0 auto 45px auto;
+      line-height: 1.6;
+    }
+
+    .game-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(0, 242, 254, 0.25);
+      border-radius: 20px;
+      padding: 40px 30px;
+      box-shadow: 0 0 40px rgba(0, 242, 254, 0.08);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .game-card:hover {
+      transform: translateY(-5px);
+      border-color: #00f2fe;
+    }
+
+    .game-status {
+      display: inline-block;
+      background: rgba(255, 42, 109, 0.15);
+      color: #ff2a6d;
+      padding: 5px 14px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .game-title {
+      font-size: 32px;
+      margin-bottom: 12px;
+      color: #ffffff;
+    }
+
+    .game-desc {
+      color: #cbd5e1;
+      font-size: 15px;
+      max-width: 550px;
+      margin: 0 auto 30px auto;
+      line-height: 1.6;
+    }
+
+    .play-btn {
+      display: inline-block;
+      background: linear-gradient(90deg, #00f2fe, #4facfe);
+      color: #07090f;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 18px;
+      padding: 16px 42px;
+      border-radius: 12px;
+      letter-spacing: 1px;
+      box-shadow: 0 0 25px rgba(0, 242, 254, 0.4);
+      transition: all 0.25s ease;
+    }
+
+    .play-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 35px rgba(0, 242, 254, 0.7);
+    }
+
+    .founder-section {
+      margin-top: 50px;
+      padding: 25px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .founder-section h3 {
+      color: #00f2fe;
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .founder-section p {
+      color: #94a3b8;
+      font-size: 14px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      color: #64748b;
+      font-size: 14px;
+    }
+
+    footer strong {
+      color: #00f2fe;
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 32px; }
+      header { flex-direction: column; gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">UVOGAMES</div>
+    <div class="founder-badge">Kurucu & Geliştirici: UVOGAMER</div>
+  </header>
+
+  <main>
+    <div class="hero-tag">Resmi Oyun Stüdyosu</div>
+    <h1>Geleceğin Oyun Dünyasına Hoş Geldin</h1>
+    <p class="subtitle">
+      <strong>UVOGAMER</strong> tarafından kurulan <strong>UVOGAMES</strong>, yapay zekâ ve siber temalı özgün oyun deneyimleri geliştirir.
+    </p>
+
+    <div class="game-card">
+      <div class="game-status">YAYINDA • TARAYICIDA OYNA</div>
+      <h2 class="game-title">AI Siber Kaçış</h2>
+      <p class="game-desc">
+        Yapay zekâ hareketlerini çözmeden sistemden kaçmayı başarabilecek misin? Reflekslerini test et, en yüksek skoru yap ve sistemi ele geçirmesine izin verme!
+      </p>
+      <a href="https://uvogames.tiiny.site" target="_blank" class="play-btn">
+        OYUNU HEMEN OYNA
+      </a>
+    </div>
+
+    <div class="founder-section">
+      <h3>Stüdyo Kurucusu: UVOGAMER</h3>
+      <p>Tüm oyun tasarımları, sistem kurgusu ve geliştirme süreçleri UVOGAMES çatısı altında UVOGAMER tarafından yönetilmektedir.</p>
+    </div>
+  </main>
+
+  <footer>
+    © 2026 <strong>UVOGAMES</strong> — Kurucu: <strong>UVOGAMER</strong>. Tüm Hakları Saklıdır.
+  </footer>
+
+</body>
+</html>
