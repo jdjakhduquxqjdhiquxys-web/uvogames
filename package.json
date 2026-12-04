@@ -1,12 +1,13 @@
 {
   "name": "minecraft-3d-multiplayer-server",
   "version": "1.0.0",
-  "description": "WebSocket server for Minecraft 3D",
+  "description": "Socket.io server for Minecraft 3D",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
   },
   "dependencies": {
-    "ws": "^8.18.0"
+    "express": "^4.19.2",
+    "socket.io": "^4.7.2"
   }
 }
